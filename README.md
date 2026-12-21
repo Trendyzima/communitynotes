@@ -1,5 +1,12 @@
 # TESTAGRAM-COMMUNITY-NOTES — contextual annotations and evaluation
 
+## Purpose in the Testagram ecosystem
+
+The community-context research component: methodology for adding contextual notes, contribution quality, consensus and helpfulness scoring, abuse resistance and offline evaluation. Main owns the actual Testagram notes product and moderation workflow.
+
+**Boundary:** It is not a separate notes backend. Review Apache-2.0 and all THIRD_PARTY_LICENSES/model/data terms before reusing implementation or assets.
+
+
 ## Testagram's current nine-repository architecture (owner-approved)
 
 This current contract supersedes older README references to six, seven or eight repositories and any conflicting historical deployment topology.
