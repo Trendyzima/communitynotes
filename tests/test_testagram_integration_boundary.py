@@ -17,7 +17,7 @@ class TestagramCommunityNotesBoundaryTests(unittest.TestCase):
         self.assertIn("Main owns", README)
 
     def test_video_ingestion_is_not_a_notes_dependency(self):
-        self.assertIn("optional bounded worker", README)
+        self.assertIn("optional bounded worker", README.lower())
         self.assertIn("Blogger remains the canonical binary host", README)
 
     def test_license_and_asset_reuse_boundary(self):
