@@ -1,0 +1,39 @@
+name: Testagram integration boundary
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "TESTAGRAM_INTEGRATION.md"
+      - "tests/test_testagram_integration_boundary.py"
+      - ".github/workflows/testagram-integration-boundary.yml"
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "TESTAGRAM_INTEGRATION.md"
+      - "tests/test_testagram_integration_boundary.py"
+      - ".github/workflows/testagram-integration-boundary.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testagram-integration-boundary-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate Testagram ownership and licensing boundaries
+        run: python3 -m unittest tests.test_testagram_integration_boundary -v
