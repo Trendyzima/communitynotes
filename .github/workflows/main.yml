@@ -1,43 +1,84 @@
-# Simple workflow for deploying the /redirects/ folder to Github Pages
+# Deploy the redirect bundle only when GitHub Pages is enabled for this repository.
 
 name: Deploy static redirect html files to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow one concurrent deployment
 concurrency:
   group: "pages"
   cancel-in-progress: true
 
 jobs:
-  # Single deploy job since we're just deploying
+  preflight:
+    name: Check whether GitHub Pages is configured
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - name: Inspect repository Pages configuration without changing settings
+        id: pages
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              await github.rest.repos.getPages({
+                owner: context.repo.owner,
+                repo: context.repo.repo
+              });
+              core.setOutput("enabled", "true");
+              core.notice("GitHub Pages is configured; the redirect deployment may proceed.");
+            } catch (error) {
+              if (error.status === 404) {
+                core.setOutput("enabled", "false");
+                core.notice("GitHub Pages is not enabled for this repository. Skipping deployment without changing repository settings.");
+                return;
+              }
+              throw error;
+            }
+
   deploy:
+    name: Deploy redirect bundle
+    needs: preflight
+    if: needs.preflight.outputs.enabled == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Setup Redirects
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          # Upload entire repository
           path: './documentation/_redirects/'
       - name: Deploy Redirects
         id: deployment
         uses: actions/deploy-pages@v4
+
+  pages-disabled:
+    name: Report Pages setup prerequisite
+    needs: preflight
+    if: needs.preflight.outputs.enabled != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain skipped deployment
+        run: |
+          {
+            echo "## GitHub Pages deployment skipped"
+            echo
+            echo "The repository does not currently expose a configured GitHub Pages site."
+            echo "No repository setting was changed. Enable GitHub Pages with GitHub Actions as its source, then rerun this workflow to publish the redirect bundle."
+          } >> "$GITHUB_STEP_SUMMARY"
