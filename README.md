@@ -7,7 +7,7 @@ The community-context research component: methodology for adding contextual note
 **Boundary:** It is not a separate notes backend. Review Apache-2.0 and all THIRD_PARTY_LICENSES/model/data terms before reusing implementation or assets.
 
 
-## Testagram's current nine-repository architecture (owner-approved)
+## Testagram's current ten-node fusion mesh (nine core repositories plus one supporting Data Centre node)
 
 This current contract supersedes older README references to six, seven or eight repositories and any conflicting historical deployment topology.
 
