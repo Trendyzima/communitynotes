@@ -1,8 +1,8 @@
-# Testagram nine-repository integration boundary
+# Testagram ten-node fusion integration boundary
 
 This repository contributes Community Notes methodology, contextual-note concepts, contribution-quality research and offline scoring evaluation. It is not a standalone production platform, API, database or authority.
 
-## Nine integrated repositories
+## Ten integration nodes (nine core repositories plus one supporting node)
 
 1. **Main — `Trendyzima/blogger-and-GitHub-`:** sole production webapp and runtime; Cloudflare Worker/Pages/D1, member identity, authorization, product records, moderation, notifications, feeds and releases.
 2. **Flutter — `Trendyzima/testagram-flutter-client-`:** native Android client; consumes Main APIs.
@@ -13,6 +13,7 @@ This repository contributes Community Notes methodology, contextual-note concept
 7. **Algorithm — `Trendyzima/the-algorithm`:** deterministic ranking research and offline evaluation; no separate public ranker service.
 8. **Community Notes — this repository:** note methodology, scoring research, contribution quality and offline evaluation; Main owns all product records and authorization.
 9. **Supporting video worker — `Trendyzima/Testagram-backend-`:** optional, bounded Blogger video-feed metadata ingestion/injection and staging only. It is not a general backend, identity authority, durable database, public API or media origin.
+10. **Data Centre — `Trendyzima/Testagram-data-centre-`:** supporting data-lifecycle, migration, retention, deletion, recovery, privacy and resource-boundary conformance; no production runtime, database or media authority.
 
 ## Product ownership and data flow
 
