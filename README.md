@@ -7,7 +7,7 @@ The community-context research component: methodology for adding contextual note
 **Boundary:** It is not a separate notes backend. Review Apache-2.0 and all THIRD_PARTY_LICENSES/model/data terms before reusing implementation or assets.
 
 
-## Testagram's current ten-node fusion mesh (nine core repositories plus one supporting Data Centre node)
+## Testagram's ten integrated repositories (nine product-source repositories plus one supporting conformance node)
 
 This current contract supersedes older README references to six, seven or eight repositories and any conflicting historical deployment topology.
 
@@ -21,7 +21,7 @@ This current contract supersedes older README references to six, seven or eight 
 | cdn- | Media-origin compatibility, HTTP range, cache and playback conformance tests | Compatibility tooling; no canonical media store |
 | the-algorithm | Deterministic ranking logic, research and offline evaluation | No independent public ranking runtime |
 | communitynotes | Community context/notes methodology, scoring research and offline evaluation | Main owns notes and moderation state |
-| Testagram-backend- | Isolated temporary InstaBox video-discovery/validation worker and reusable ingestion logic | Optional bounded worker; not a second product backend |
+| Testagram-backend- | Isolated temporary InstaBox metadata-only video-discovery/validation worker | Optional bounded worker; not a second product backend |\n| Testagram-data-centre- | Historical source inventory and offline lifecycle, retention, deletion, recovery, privacy and resource-boundary conformance | Supporting CI/conformance only; no production runtime |
 
 ### Unified video ingestion and delivery
 
@@ -134,3 +134,8 @@ All notes, ratings, and contributor data are [publicly available and published d
 ### Community Notes paper
 
 We've published a paper that details the research, analysis and outcomes that informed the program's development and helped us understand its performance. You can find it [here](https://github.com/twitter/communitynotes/blob/main/birdwatch_paper_2022_10_27.pdf).
+
+
+### Blogger binary and Cloudflare metadata authority
+
+Community Notes works with Main-authorized post IDs, note records, attribution, evidence references and scoring metadata. It does not fetch, store, proxy or transform media bytes. Each creator's own Blogger blog stores public media binaries; Main Worker and Cloudflare D1 own authorization and media metadata/verified references. The Data Centre repository contributes historical/offline conformance only and its B2/R2/MinIO media designs are not active product dependencies.
