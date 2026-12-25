@@ -21,7 +21,8 @@ This current contract supersedes older README references to six, seven or eight 
 | cdn- | Media-origin compatibility, HTTP range, cache and playback conformance tests | Compatibility tooling; no canonical media store |
 | the-algorithm | Deterministic ranking logic, research and offline evaluation | No independent public ranking runtime |
 | communitynotes | Community context/notes methodology, scoring research and offline evaluation | Main owns notes and moderation state |
-| Testagram-backend- | Isolated temporary InstaBox metadata-only video-discovery/validation worker | Optional bounded worker; not a second product backend |\n| Testagram-data-centre- | Historical source inventory and offline lifecycle, retention, deletion, recovery, privacy and resource-boundary conformance | Supporting CI/conformance only; no production runtime |
+| Testagram-backend- | Isolated temporary InstaBox metadata-only video-discovery/validation worker | Optional bounded worker; not a second product backend |
+| Testagram-data-centre- | Historical source inventory and offline lifecycle, retention, deletion, recovery, privacy and resource-boundary conformance | Supporting CI/conformance only; no production runtime |
 
 ### Unified video ingestion and delivery
 
