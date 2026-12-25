@@ -139,4 +139,4 @@ We've published a paper that details the research, analysis and outcomes that in
 
 ### Blogger binary and Cloudflare metadata authority
 
-Community Notes works with Main-authorized post IDs, note records, attribution, evidence references and scoring metadata. It does not fetch, store, proxy or transform media bytes. Each creator's own Blogger blog stores public media binaries; Main Worker and Cloudflare D1 own authorization and media metadata/verified references. The Data Centre repository contributes historical/offline conformance only and its B2/R2/MinIO media designs are not active product dependencies.
+Community Notes works with Main-authorized post IDs, note records, attribution, evidence references and scoring metadata. Blogger media binaries remain on each creator's own blog; Community Notes does not fetch, store, proxy or transform those bytes. Each creator's own Blogger blog stores public media binaries; Main Worker and Cloudflare D1 own authorization and media metadata/verified references. The Data Centre repository contributes historical/offline conformance only and its B2/R2/MinIO media designs are not active product dependencies.
