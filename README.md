@@ -6,6 +6,8 @@ The community-context research component: methodology for adding contextual note
 
 **Boundary:** It is not a separate notes backend. Review Apache-2.0 and all THIRD_PARTY_LICENSES/model/data terms before reusing implementation or assets.
 
+**Media-reference boundary:** Blogger media binaries remain on each member's own Blogger blog. Cloudflare D1 own authorization and media metadata. This repository does not fetch, store, proxy or transform media bytes; it handles only attributed references, evidence metadata and offline evaluation.
+
 
 ## Testagram's ten integrated repositories (nine product-source repositories plus one supporting conformance node)
 
