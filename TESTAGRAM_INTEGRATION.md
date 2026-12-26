@@ -13,13 +13,13 @@ This repository contributes Community Notes methodology, contextual-note concept
 7. **Algorithm — `Trendyzima/the-algorithm`:** deterministic ranking research and offline evaluation; no separate public ranker service.
 8. **Community Notes — this repository:** note methodology, scoring research, contribution quality and offline evaluation; Main owns all product records and authorization.
 9. **Supporting video worker — `Trendyzima/Testagram-backend-`:** optional, bounded Blogger video-feed metadata ingestion/injection and staging only. It is not a general backend, identity authority, durable database, public API or media origin.
-10. **Data Centre — `Trendyzima/Testagram-data-centre-`:** supporting data-lifecycle, migration, retention, deletion, recovery, privacy and resource-boundary conformance; no production runtime, database or media authority.
+10. **Data Centre — `Trendyzima/Testagram-data-centre-`:** supporting data-lifecycle, retention, expiry, deletion, recovery, privacy and resource-boundary conformance; no production runtime, database or media authority.
 
 ## Product ownership and data flow
 
 Main owns user identity, permissions, note records, moderation, appeals, visibility, notifications, D1 and public APIs. Adapt note contribution, ratings, helpfulness scoring, consensus and evaluation to Testagram's product model. Do not import upstream deployment assumptions or expose a second API/database.
 
-Each member publishes through their own connected Blogger blog. Blogger remains the durable binary media origin. The optional VPS worker handles only short-lived metadata manifests for connected public Blogger feeds; it downloads zero video bytes, stores no OAuth credentials, and has a maximum four-hour scratch TTL. Main independently verifies ownership and visibility before admitting metadata into D1. The VPS is optional and must not be required for notes, identity, moderation, feeds or playback.
+Each member publishes through their own connected Blogger blog. Blogger remains the durable binary media origin. The optional Backend worker handles only short-lived metadata manifests for connected public Blogger feeds; it downloads zero video bytes, stores no OAuth credentials, and has a maximum four-hour scratch TTL. Main independently verifies ownership and visibility before admitting metadata into D1. The worker is optional and must not be required for notes, identity, moderation, feeds or playback. No legacy service or data is imported into the new platform.
 
 ## Community Notes product contract
 
