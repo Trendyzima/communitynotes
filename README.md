@@ -6,7 +6,7 @@ The community-context research component: methodology for adding contextual note
 
 **Boundary:** It is not a separate notes backend. Review Apache-2.0 and all THIRD_PARTY_LICENSES/model/data terms before reusing implementation or assets.
 
-**Media-reference boundary:** Blogger media binaries remain on each member's own Blogger blog. Cloudflare D1 own authorization and media metadata. This repository does not fetch, store, proxy or transform media bytes; it handles only attributed references, evidence metadata and offline evaluation.
+**Media-reference boundary:** Blogger media binaries remain on each member's own Blogger blog. Cloudflare D1 owns authorization and media metadata. This repository does not fetch, store, proxy or transform media bytes; it handles only attributed references, evidence metadata and offline evaluation.
 
 
 ## Testagram's ten integrated repositories (nine product-source repositories plus one supporting conformance node)
@@ -23,34 +23,30 @@ This current contract supersedes older README references to six, seven or eight 
 | cdn- | Media-origin compatibility, HTTP range, cache and playback conformance tests | Compatibility tooling; no canonical media store |
 | the-algorithm | Deterministic ranking logic, research and offline evaluation | No independent public ranking runtime |
 | communitynotes | Community context/notes methodology, scoring research and offline evaluation | Main owns notes and moderation state |
-| Testagram-backend- | Isolated temporary InstaBox metadata-only video-discovery/validation worker | Optional bounded worker; not a second product backend |
-| Testagram-data-centre- | Historical source inventory and offline lifecycle, retention, deletion, recovery, privacy and resource-boundary conformance | Supporting CI/conformance only; no production runtime |
+| Testagram-backend- | Optional bounded Blogger video-feed metadata ingestion/staging worker | Metadata-only, four-hour scratch TTL; no general backend or media bytes |
+| Testagram-data-centre- | Data-lifecycle, retention, expiry, deletion, recovery, privacy and resource-boundary conformance | Supporting conformance only; no runtime or data-plane authority |
 
-### Unified video ingestion and delivery
+### Video evidence boundary
 
-The temporary InstaBox worker scans only public `blogspot.com` Atom feeds; custom-domain Blogger blogs remain supported through Main's normal synchronization path.
+Main owns video discovery, Blogger synchronization, identity, authorization, visibility, the durable D1 metadata catalogue and public feed APIs. The optional bounded worker belongs to Testagram-backend-; it is not a Community Notes dependency.
 
-1. Main is authoritative for member identity, Google/Blogger grants, connected blog IDs, ownership, public visibility, the durable D1 video catalogue, feed APIs and deployment.
-2. Main authorizes and schedules bounded jobs for the optional InstaBox worker in Testagram-backend-. The worker fetches public Blogger post metadata only and returns untrusted candidates for Main to revalidate; Actions Rank performs CI and offline evaluation, not production ingestion.
-3. Worker results use a versioned Testagram API contract. Main independently revalidates the member/blog/post relationship, visibility, canonical source and idempotency before upserting metadata.
-4. Blogger remains the canonical binary host for public Blogger videos. D1 stores durable metadata and stable pagination keys, not video bytes. No temporary worker URL may enter a public feed.
-5. The webapp and Flutter consume Main's public video/feed APIs. CDN and Flutter tests verify byte-range playback, seeking, buffering and Blogger's native video.g player.
-6. Federation carries eligible public activity references without copying media. Ranking can reorder only Main-authorized candidate IDs. Community Notes adds separately attributed context and never silently edits source posts.
-7. When InstaBox is idle or unavailable, previously indexed feed entries remain available. New discovery waits for the next successful run. Playback still depends on the canonical Blogger source being reachable.
+- Community Notes receives only Main-authorized post/video references and the evidence metadata needed for contextual annotation.
+- This repository does not fetch Blogger feeds, download video bytes, proxy media, write D1 records or own the staging worker.
+- Blogger remains the canonical binary host for member-owned media. Cloudflare D1 stores ownership and metadata only.
+- Main rechecks authorization, privacy, moderation and audience visibility for every note and rating operation.
+- If the optional worker is offline, existing verified video posts and notes remain available. Only new video discovery is deferred.
 
-### InstaBox resource and lifecycle policy
+### Research and execution boundary
 
-- Run only a dedicated video-ingestion workload, not the retired general-purpose Go API/PostgreSQL/MinIO stack.
-- Wake only for real bounded jobs; no artificial keepalive probes or endless resume loops.
-- Enforce job deadlines, concurrency limits, download byte caps, CPU/memory limits, disk watermarks, per-job scratch directories, log rotation and cleanup on success, failure, timeout and restart.
-- Persist checkpoints and accepted metadata outside the worker before deleting scratch data. Never delete persistent databases, volumes or user media during cleanup.
-- Allow provider auto-pause after each bounded batch. The orchestration runs hourly so even the default 30-minute idle policy can suspend the machine between jobs; it never wakes an operator-stopped machine. Disposable-machine deletion is allowed only after proving no durable state is stored on that machine.
-- Keep secrets in approved GitHub Actions/Worker secret stores. Never put InstaBox credentials, Google grants or service tokens in client code, logs or committed files.
-- Existing authentication, member-owned Blogger ownership and canonical production domains remain unchanged.
+- Keep scoring and note-quality evaluation offline using synthetic or explicitly public, privacy-minimized fixtures.
+- Keep member OAuth grants, private posts, private media, credentials and raw user content out of this repository, CI logs and model-training artifacts.
+- Upstream X/Community Notes API examples and the template note-writer are reference material only; the new Blueski product's note creation and persistence are Main-owned and must not call an external X production API.
+- Do not deploy a separate notes API, database, identity authority, media worker or product runtime from this repository.
+- Review Apache-2.0 and all THIRD_PARTY_LICENSES/model/data terms before reusing implementation or assets.
 
 ### Integration acceptance
 
-Prove duplicate-safe discovery; Main-side ownership and visibility enforcement; durable feed availability while InstaBox is stopped; stable pagination; transient-fetch recovery; cleanup after success and crash; resource-limit enforcement; Blogger-native playback and HTTP range behavior; and no authentication regression. A green repository build alone is not system acceptance.
+Prove note attribution, immutable source-post separation, edit history, status explanations, appeals/reversal paths, auditability, privacy-safe evidence handling, resistance to brigading and coordinated ratings, contributor-diversity safeguards, and deterministic offline scoring. Main must enforce access control, moderation and visibility for every note/rating. A green repository build alone is not product acceptance.
 
 **This repository owns:** adapted note-quality methodology, scoring research, synthetic/public evaluation fixtures and documentation for contextual notes. Main owns contributor identity, note records, ratings, moderation, visibility, appeals, audit history and persistence.
 
